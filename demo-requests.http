@@ -1,0 +1,165 @@
+### Health Check
+GET http://localhost:5000/health
+
+###
+
+### ========================================
+### QUOTES API - Cache de API Externa
+### ========================================
+
+### Get supported symbols
+GET http://localhost:5000/api/quotes
+
+###
+
+### Get USD quote (MISS on first call, HIT on subsequent)
+GET http://localhost:5000/api/quotes/USD
+
+###
+
+### Get EUR quote
+GET http://localhost:5000/api/quotes/EUR
+
+###
+
+### Get BTC quote
+GET http://localhost:5000/api/quotes/BTC
+
+###
+
+### Get PETR4 quote
+GET http://localhost:5000/api/quotes/PETR4
+
+###
+
+### Get VALE3 quote
+GET http://localhost:5000/api/quotes/VALE3
+
+###
+
+### ========================================
+### CART API - Session Storage
+### ========================================
+
+### Get cart (creates new if doesn't exist)
+GET http://localhost:5000/api/cart
+X-Session-Id: demo-session-123
+
+###
+
+### Add item to cart - Mouse
+POST http://localhost:5000/api/cart/items
+Content-Type: application/json
+X-Session-Id: demo-session-123
+
+{
+  "productId": "PROD001",
+  "productName": "Mouse Gamer",
+  "price": 150.00,
+  "quantity": 2
+}
+
+###
+
+### Add item to cart - Teclado
+POST http://localhost:5000/api/cart/items
+Content-Type: application/json
+X-Session-Id: demo-session-123
+
+{
+  "productId": "PROD002",
+  "productName": "Teclado Mecânico",
+  "price": 450.00,
+  "quantity": 1
+}
+
+###
+
+### Add item to cart - Monitor
+POST http://localhost:5000/api/cart/items
+Content-Type: application/json
+X-Session-Id: demo-session-123
+
+{
+  "productId": "PROD003",
+  "productName": "Monitor 27\"",
+  "price": 1200.00,
+  "quantity": 1
+}
+
+###
+
+### Get cart again (should have all items)
+GET http://localhost:5000/api/cart
+X-Session-Id: demo-session-123
+
+###
+
+### Remove item from cart
+DELETE http://localhost:5000/api/cart/items/PROD001
+X-Session-Id: demo-session-123
+
+###
+
+### Get cart after removal
+GET http://localhost:5000/api/cart
+X-Session-Id: demo-session-123
+
+###
+
+### Clear entire cart
+DELETE http://localhost:5000/api/cart
+X-Session-Id: demo-session-123
+
+###
+
+### Get cart after clear (should be empty)
+GET http://localhost:5000/api/cart
+X-Session-Id: demo-session-123
+
+###
+
+### ========================================
+### DEMO FLOW - Different Sessions
+### ========================================
+
+### Session 1 - Add items
+POST http://localhost:5000/api/cart/items
+Content-Type: application/json
+X-Session-Id: customer-alice
+
+{
+  "productId": "BOOK001",
+  "productName": "Clean Code",
+  "price": 89.90,
+  "quantity": 1
+}
+
+###
+
+### Session 2 - Add different items
+POST http://localhost:5000/api/cart/items
+Content-Type: application/json
+X-Session-Id: customer-bob
+
+{
+  "productId": "LAPTOP001",
+  "productName": "MacBook Pro",
+  "price": 15000.00,
+  "quantity": 1
+}
+
+###
+
+### Get Session 1 cart
+GET http://localhost:5000/api/cart
+X-Session-Id: customer-alice
+
+###
+
+### Get Session 2 cart
+GET http://localhost:5000/api/cart
+X-Session-Id: customer-bob
+
+###
+
